@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game | Danz-Logika</title>
+
+    <link rel="stylesheet" href="css/game.css">
+
+    <style>
+        /* TOMBOL SUARA */
+        #soundToggle {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            z-index: 999999 !important;
+            background: #0096C7 !important;
+            color: white !important;
+            border: 2px solid white !important;
+            padding: 12px 20px !important;
+            border-radius: 10px !important;
+            font-size: 15px !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        #soundToggle:hover {
+            background: #0077a8 !important;
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            #soundToggle {
+                top: 12px !important;
+                right: 12px !important;
+                padding: 9px 12px !important;
+                font-size: 12px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOMBOL SUARA MENGAMBANG -->
+    <button
+        id="soundToggle"
+        type="button"
+        onclick="toggleSound()">
+        🔊 Suara: ON
+    </button>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            🧠 DANZ-<span>LOGIKA</span>
+        </div>
+
+        <button class="back-btn" onclick="goDashboard()">
+            ← Dashboard
+        </button>
+    </nav>
+
+    <main class="game-container">
+
+        <!-- HALAMAN PENGATURAN GAME -->
+        <section id="setupScreen">
+
+            <div class="page-heading">
+                <p class="eyebrow">SINGLE PLAYER MODE</p>
+                <h1>Let's Play <span>Danz-Logika!</span></h1>
+                <p>Pilih kategori dan tingkat kesulitan untuk memulai tantangan.</p>
+            </div>
+
+            <!-- PILIH KATEGORI -->
+            <div class="section">
+                <h2>1. Pilih Kategori</h2>
+
+                <div class="category-container">
+
+                    <button class="category-card active"
+                        onclick="selectCategory('logic', this)">
+                        <span>🧩</span>
+                        <h3>Logic Challenge</h3>
+                        <p>Tantangan pola dan penalaran.</p>
+                    </button>
+
+                    <button class="category-card"
+                        onclick="selectCategory('math', this)">
+                        <span>🔢</span>
+                        <h3>Math Challenge</h3>
+                        <p>Uji kemampuan berhitung.</p>
+                    </button>
+
+                    <button class="category-card"
+                        onclick="selectCategory('knowledge', this)">
+                        <span>🌍</span>
+                        <h3>Knowledge Challenge</h3>
+                        <p>Uji wawasan dan pengetahuan.</p>
+                    </button>
+
+                    <button class="category-card"
+                        onclick="selectCategory('memory', this)">
+                        <span>🧠</span>
+                        <h3>Memory Challenge</h3>
+                        <p>Latih daya ingatmu.</p>
+                    </button>
+
+                    <button class="category-card"
+                        onclick="selectCategory('speed', this)">
+                        <span>⚡</span>
+                        <h3>Speed Challenge</h3>
+                        <p>Jawab pertanyaan dengan cepat.</p>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- PILIH KESULITAN -->
+            <div class="section">
+                <h2>2. Pilih Tingkat Kesulitan</h2>
+
+                <div class="difficulty-container">
+
+                    <button class="difficulty-card active"
+                        onclick="selectDifficulty('easy', this)">
+                        <h3>Easy</h3>
+                        <p>20 detik per pertanyaan</p>
+                    </button>
+
+                    <button class="difficulty-card"
+                        onclick="selectDifficulty('medium', this)">
+                        <h3>Medium</h3>
+                        <p>15 detik per pertanyaan</p>
+                    </button>
+
+                    <button class="difficulty-card"
+                        onclick="selectDifficulty('hard', this)">
+                        <h3>Hard</h3>
+                        <p>10 detik per pertanyaan</p>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="start-container">
+                <p>10 pertanyaan dalam satu permainan</p>
+                <button class="start-btn" onclick="startGame()">
+                    Mulai Permainan →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- HALAMAN PERTANYAAN -->
+        <section id="quizScreen" class="hidden">
+
+            <div class="quiz-top">
+                <button class="back-btn" onclick="backToSetup()">
+                    ← Kembali
+                </button>
+
+                <div class="quiz-info">
+                    <span id="questionNumber">Pertanyaan 1/10</span>
+                    <span id="scoreDisplay">Skor: 0</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="timer-card">
+                <span>⏱️ Waktu tersisa</span>
+                <h2 id="timerDisplay">20</h2>
+            </div>
+
+            <div class="question-card">
+                <p class="question-label">PERTANYAAN</p>
+                <h2 id="questionText">Pertanyaan akan muncul di sini.</h2>
+
+                <div id="answerContainer" class="answer-container">
+                    <!-- Pilihan jawaban dibuat oleh JavaScript -->
+                </div>
+
+                <p id="feedbackText"></p>
+
+                <button id="nextBtn" class="next-btn hidden"
+                    onclick="nextQuestion()">
+                    Pertanyaan Berikutnya →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- HALAMAN HASIL -->
+        <section id="resultScreen" class="hidden">
+
+            <div class="result-card">
+                <div class="result-icon">🏆</div>
+
+                <p class="eyebrow">GAME COMPLETED</p>
+                <h1>Permainan Selesai!</h1>
+                <p id="resultMessage">Kerja bagus!</p>
+
+                <div class="result-stats">
+                    <div>
+                        <h2 id="finalScore">0</h2>
+                        <p>Total Skor</p>
+                    </div>
+
+                    <div>
+                        <h2 id="correctAnswers">0/10</h2>
+                        <p>Jawaban Benar</p>
+                    </div>
+
+                    <div>
+                        <h2 id="accuracy">0%</h2>
+                        <p>Akurasi</p>
+                    </div>
+                </div>
+
+                <button class="start-btn" onclick="playAgain()">
+                    Main Lagi
+                </button>
+
+                <button class="back-btn result-back"
+                    onclick="goDashboard()">
+                    Kembali ke Dashboard
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Danz-Logika. Challenge Your Mind, Master Your Logic.
+    </footer>
+
+    <script src="js/game.js"></script>
+
+</body>
+</html>

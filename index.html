@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Danz-Logika | Master Your Logic</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            🧠 DANZ-<span>LOGIKA</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <button class="btn-login">Login</button>
+            <button class="btn-register">Register</button>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tagline">
+                    WELCOME TO DANZ-LOGIKA
+                </span>
+
+                <h1>
+                    CHALLENGE YOUR
+                    <span>MIND.</span>
+                    <br>
+                    MASTER YOUR LOGIC.
+                </h1>
+
+                <p>
+                    Asah kemampuan berpikir, uji kecerdasan,
+                    dan tantang dirimu melalui berbagai
+                    permainan logika yang menarik.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="startBtn">
+                        Start Playing →
+                    </button>
+
+                    <button class="btn-secondary" id="aboutBtn">
+                        Explore Game
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="brain-icon">🧠</div>
+                <h3>THINK SMARTER!</h3>
+                <p>Train Your Brain Every Day</p>
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+
+            <span class="tagline">ABOUT THE GAME</span>
+
+            <h2>Welcome to Danz-Logika</h2>
+
+            <p>
+                Danz-Logika merupakan permainan asah otak
+                yang dirancang untuk menguji kemampuan
+                logika, matematika, memori, kecepatan,
+                dan pengetahuan umum.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Danz-Logika. All Rights Reserved.</p>
+    </footer>
+
+<!-- AUTHENTICATION MODAL -->
+<div class="auth-overlay" id="authOverlay">
+
+    <div class="auth-box">
+
+        <button class="close-auth" id="closeAuth">&times;</button>
+
+        <div class="auth-logo">
+            🧠 DANZ-<span>LOGIKA</span>
+        </div>
+
+        <div class="auth-heading">
+            <h2 id="authTitle">Welcome Back!</h2>
+            <p id="authSubtitle">Login to continue your challenge.</p>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Login to Account
+            </button>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
+
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="hidden">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="3"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                    minlength="6"
+                >
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Create Account
+            </button>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+
+    </div>
+
+</div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

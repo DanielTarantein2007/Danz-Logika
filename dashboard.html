@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Danz-Logika</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            🧠 DANZ-<span>LOGIKA</span>
+        </div>
+
+        <div class="nav-right">
+            <span id="playerName">Player</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <main class="dashboard">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">PLAYER DASHBOARD</p>
+                <h1>Welcome Back, <span id="welcomeName">Player</span>!</h1>
+                <p>Siap mengasah kemampuan logika dan memenangkan tantangan hari ini?</p>
+            </div>
+
+            <div class="brain-icon">🧠</div>
+        </section>
+
+        <!-- STATISTIK -->
+<section class="stats">
+    <div class="stat-card">
+        <span>🎮</span>
+        <h3 id="totalGames">0</h3>
+        <p>Total Games</p>
+    </div>
+
+    <div class="stat-card">
+        <span>🏆</span>
+        <h3 id="totalWins">0</h3>
+        <p>Total Wins</p>
+    </div>
+
+    <div class="stat-card">
+        <span>⭐</span>
+        <h3 id="totalPoints">0</h3>
+        <p>Total Points</p>
+    </div>
+</section>
+<!-- GAME HISTORY -->
+<section class="section">
+    <div class="section-heading">
+        <h2>Game History</h2>
+        <p>Lihat perjalanan dan hasil permainanmu sebelumnya.</p>
+    </div>
+
+    <div class="history-container">
+        <div id="historyLoading">Memuat riwayat permainan...</div>
+
+        <div id="historyEmpty" class="hidden">
+            Belum ada riwayat permainan. Yuk, mulai bermain!
+        </div>
+
+        <div class="history-table-wrapper">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Kategori</th>
+                        <th>Kesulitan</th>
+                        <th>Skor</th>
+                        <th>Jawaban Benar</th>
+                        <th>Akurasi</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+        <!-- GAME MODE -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Choose Your Game Mode</h2>
+                <p>Pilih cara bermain yang kamu inginkan.</p>
+            </div>
+
+            <div class="mode-container">
+
+                <div class="mode-card">
+                    <div class="mode-icon">👤</div>
+                    <h3>Single Player</h3>
+                    <p>Bermain sendiri dan uji kemampuan logikamu.</p>
+                    <button class="game-btn" onclick="selectMode('single')">
+                        Play Solo
+                    </button>
+                </div>
+
+                <div class="mode-card">
+                    <div class="mode-icon">👥</div>
+                    <h3>Multiplayer</h3>
+                    <p>Tantang teman dan buktikan siapa yang terbaik.</p>
+                    <button class="game-btn" onclick="selectMode('multi')">
+                        Play Online
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Game Categories</h2>
+                <p>Asah kemampuanmu melalui berbagai tantangan.</p>
+            </div>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <span>🧩</span>
+                    <h3>Logic Challenge</h3>
+                    <p>Tantangan pola dan penalaran.</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🔢</span>
+                    <h3>Math Challenge</h3>
+                    <p>Uji kemampuan berhitung.</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🌍</span>
+                    <h3>Knowledge Challenge</h3>
+                    <p>Uji wawasan dan pengetahuan.</p>
+                </div>
+
+                <div class="category-card">
+                    <span>🧠</span>
+                    <h3>Memory Challenge</h3>
+                    <p>Latih daya ingatmu.</p>
+                </div>
+
+                <div class="category-card">
+                    <span>⚡</span>
+                    <h3>Speed Challenge</h3>
+                    <p>Jawab pertanyaan secepat mungkin.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Danz-Logika. Challenge Your Mind, Master Your Logic.
+        </footer>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

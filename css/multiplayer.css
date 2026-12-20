@@ -1,0 +1,367 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #080d1c;
+    color: white;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #1c2940;
+}
+
+.navbar h2 {
+    font-size: 23px;
+}
+
+.navbar h2 span {
+    color: #00d9ff;
+}
+
+.navbar button,
+.back-btn {
+    padding: 11px 20px;
+    border: 1px solid #263650;
+    border-radius: 8px;
+    background: #111a30;
+    color: white;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.subtitle {
+    color: #00d9ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.heading > p:last-child {
+    color: #94a3b8;
+}
+
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.room-card,
+.waiting-room {
+    background: #111a30;
+    border: 1px solid #263650;
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+}
+
+.room-icon {
+    font-size: 42px;
+    color: #00d9ff;
+    margin-bottom: 20px;
+}
+
+.room-card h2 {
+    margin-bottom: 12px;
+}
+
+.room-card p {
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.room-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #00bfe8;
+    color: #06111e;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.room-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #263650;
+    border-radius: 8px;
+    background: #080d1c;
+    color: white;
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 3px;
+    outline: none;
+}
+
+.waiting-room {
+    max-width: 600px;
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.waiting-room h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.room-label {
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.room-code {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #00d9ff;
+    margin: 15px 0;
+}
+
+.copy-btn {
+    background: transparent;
+    border: 1px solid #00d9ff;
+    color: #00d9ff;
+    padding: 9px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+
+.waiting-room h3 {
+    margin-bottom: 15px;
+}
+
+.players-list {
+    display: grid;
+    gap: 12px;
+}
+
+.player-item {
+    background: #080d1c;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #263650;
+}
+
+.waiting-text {
+    color: #00d9ff;
+    margin: 25px 0;
+}
+
+#message {
+    text-align: center;
+    margin-top: 25px;
+    color: #ff7373;
+}
+
+@media (max-width: 650px) {
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .room-code {
+        font-size: 32px;
+    }
+}
+/* ========================================
+   MULTIPLAYER CATEGORY SELECTION
+======================================== */
+
+.category-selection {
+    margin-top: 30px;
+    padding: 25px;
+    background: #111a30;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.category-selection h3 {
+    color: #ffffff;
+    margin-bottom: 12px;
+    margin-top: 18px;
+}
+
+.category-selection h3:first-child {
+    margin-top: 0;
+}
+
+.category-selection select {
+    width: 100%;
+    max-width: 350px;
+    padding: 13px;
+    background: #080d1c;
+    color: #ffffff;
+    border: 1px solid #00d9ff;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+.category-selection select option {
+    background: #111a30;
+    color: #ffffff;
+}
+
+.category-selection button {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 25px auto 0;
+    padding: 14px;
+    background: #00d9ff;
+    color: #080d1c;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-selection button:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.category-selection button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+/* ========================================
+   MULTIPLAYER GAME AREA
+======================================== */
+
+.game-area {
+    width: 100%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #111a30;
+    border: 1px solid #243653;
+    border-radius: 16px;
+}
+
+.game-area h2 {
+    text-align: center;
+    color: #00d9ff;
+    margin-bottom: 25px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.player-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.score-card {
+    padding: 20px;
+    background: #080d1c;
+    border: 1px solid #00d9ff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.score-card h3 {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.score-card p {
+    color: #00d9ff;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.question-container {
+    padding: 25px;
+    background: #080d1c;
+    border-radius: 12px;
+}
+
+.question-container h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.game-options {
+    display: grid;
+    gap: 12px;
+}
+
+.game-options button {
+    padding: 14px;
+    background: #182641;
+    color: #ffffff;
+    border: 1px solid #304766;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.game-options button:hover:not(:disabled) {
+    background: #007eaa;
+}
+
+.game-options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#gameFeedback,
+#opponentStatus {
+    margin-top: 18px;
+    color: #00d9ff;
+    text-align: center;
+}

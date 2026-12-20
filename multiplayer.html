@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer - Danz-Logika</title>
+
+    <link rel="stylesheet" href="css/multiplayer.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2>DANZ<span>-LOGIKA</span></h2>
+        <button onclick="goDashboard()">Dashboard</button>
+    </nav>
+
+    <main class="container">
+
+        <!-- HEADER -->
+        <div class="heading">
+            <p class="subtitle">PLAY WITH FRIENDS</p>
+            <h1>Multiplayer Arena</h1>
+            <p>Bermain logika dan tantang temanmu!</p>
+        </div>
+
+        <!-- ROOM SELECTION -->
+        <div class="room-container" id="roomSelection">
+
+            <!-- CREATE ROOM -->
+            <div class="room-card">
+                <div class="room-icon">＋</div>
+                <h2>Create Room</h2>
+                <p>Buat room baru dan undang teman menggunakan kode.</p>
+
+                <button onclick="createRoom()">
+                    Create Room
+                </button>
+            </div>
+
+            <!-- JOIN ROOM -->
+            <div class="room-card">
+                <div class="room-icon">⌕</div>
+                <h2>Join Room</h2>
+                <p>Masukkan kode room teman untuk bergabung.</p>
+
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    placeholder="Masukkan kode room"
+                    maxlength="6"
+                >
+
+                <button onclick="joinRoom()">
+                    Join Room
+                </button>
+            </div>
+
+        </div>
+
+        <!-- WAITING ROOM -->
+        <div class="waiting-room hidden" id="waitingRoom">
+
+            <p class="subtitle">ROOM LOBBY</p>
+            <h2>Waiting Room</h2>
+
+            <p class="room-label">ROOM CODE</p>
+
+            <div class="room-code" id="roomCodeDisplay">
+                ------
+            </div>
+
+            <button class="copy-btn" onclick="copyRoomCode()">
+                Salin Kode
+            </button>
+
+            <h3>Players</h3>
+
+            <div class="players-list" id="playersList">
+                <p>Menunggu pemain...</p>
+            </div>
+
+            <p class="waiting-text" id="waitingText">
+                Menunggu teman bergabung...
+            </p>
+
+            <!-- CATEGORY SELECTION -->
+            <div id="categorySelection" class="category-selection hidden">
+
+                <h3>Pilih Kategori Permainan</h3>
+
+                <select id="multiplayerCategory">
+                    <option value="logic">Logic</option>
+                    <option value="math">Math</option>
+                    <option value="knowledge">Knowledge</option>
+                    <option value="memory">Memory</option>
+                    <option value="speed">Speed</option>
+                </select>
+
+                <h3>Tingkat Kesulitan</h3>
+
+                <select id="multiplayerDifficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+
+                <button
+                    id="startGameButton"
+                    onclick="startMultiplayerGame()"
+                >
+                    Mulai Permainan
+                </button>
+
+            </div>
+
+            <button class="back-btn" onclick="leaveRoom()">
+                Keluar dari Room
+            </button>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- MULTIPLAYER GAME AREA -->
+        <!-- HARUS DI LUAR WAITING ROOM -->
+        <!-- ================================= -->
+
+        <div id="gameArea" class="game-area hidden">
+
+            <h2>Multiplayer Battle</h2>
+
+            <!-- GAME INFORMATION -->
+            <div class="game-info">
+                <p>
+                    Soal:
+                    <span id="questionNumber">1</span>/10
+                </p>
+
+                <p>
+                    Waktu:
+                    <span id="gameTimer">20</span> detik
+                </p>
+            </div>
+
+            <!-- PLAYER SCORES -->
+            <div class="player-scores">
+
+                <div class="score-card">
+                    <h3 id="playerOneName">Player 1</h3>
+                    <p id="playerOneScore">0</p>
+                </div>
+
+                <div class="score-card">
+                    <h3 id="playerTwoName">Player 2</h3>
+                    <p id="playerTwoScore">0</p>
+                </div>
+
+            </div>
+
+            <!-- QUESTION -->
+            <div class="question-container">
+
+                <h3 id="gameQuestion">
+                    Pertanyaan akan muncul di sini.
+                </h3>
+
+                <!-- ANSWER OPTIONS -->
+                <div id="gameOptions" class="game-options"></div>
+
+                <!-- FEEDBACK -->
+                <p id="gameFeedback"></p>
+
+            </div>
+
+            <!-- OPPONENT STATUS -->
+            <p id="opponentStatus">
+                Menunggu jawaban pemain lain...
+            </p>
+
+        </div>
+
+        <!-- MESSAGE -->
+        <p id="message"></p>
+
+    </main>
+
+    <!-- SOCKET.IO -->
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <!-- MULTIPLAYER JAVASCRIPT -->
+    <script src="js/multiplayer.js"></script>
+
+</body>
+</html>
